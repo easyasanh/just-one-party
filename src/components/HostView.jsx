@@ -497,7 +497,7 @@ export default function HostView({
         </main>
       )}
 
-      {/* === PHASE: DUPLICATE CHECK (Spoiler-Free Projector — Hint-Givers Review on Phones!) === */}
+      {/* === PHASE: DUPLICATE CHECK (Spoiler-Free Main Screen — Hint-Givers Review on Phones!) === */}
       {state.phase === 'DUPLICATE_CHECK' && (
         <main className="host-stage">
           <div className="stage-banner">

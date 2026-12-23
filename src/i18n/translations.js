@@ -31,7 +31,7 @@ export const TRANSLATIONS = {
     badge: 'Cooperative Party Word Game',
     landingSub:
       'One secret word. Everyone writes a 1-word clue. Duplicates cancel out — can your team help the Guesser nail it?',
-    hostTitle: 'Host on TV / Projector',
+    hostTitle: 'Host on Main Screen',
     hostDesc:
       'Open on your laptop or TV. Displays spoiler-free clue easels, duplicate checks, and team score.',
     joinTitle: 'Join on Phone',
@@ -141,7 +141,7 @@ export const TRANSLATIONS = {
     badge: 'Jeu de mots coopératif',
     landingSub:
       'Un mot mystère. Chacun écrit un indice d’un seul mot. Les doublons s’annulent — aidez le devineur à trouver !',
-    hostTitle: 'Hôte sur TV / Projecteur',
+    hostTitle: 'Hôte sur TV / Écran principal',
     hostDesc:
       'Ouvrez sur ordinateur ou TV. Affiche les chevalets sans spoiler, la vérification des doublons et le score.',
     joinTitle: 'Rejoindre sur téléphone',
