@@ -244,7 +244,7 @@ export default function PlayerView({
             <div className="field">
               <label>{t.pickColor}</label>
               <div className="color-picker">
-                {PLAYER_COLORS.map((c) => (
+                {PLAYER_COLORS.slice(0, 7).map((c) => (
                   <button
                     key={c}
                     type="button"
