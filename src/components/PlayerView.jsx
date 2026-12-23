@@ -429,7 +429,14 @@ export default function PlayerView({
                 ))}
               </div>
 
-              <p className="muted-text center-sm">{t.waitingForHostReveal}</p>
+              <button
+                type="button"
+                className="btn-primary btn-full"
+                style={{ marginTop: '0.75rem' }}
+                onClick={() => netRef.current?.sendAction('REVEAL_CLUES')}
+              >
+                <span>{t.revealToGuesser}</span>
+              </button>
             </div>
           )}
 

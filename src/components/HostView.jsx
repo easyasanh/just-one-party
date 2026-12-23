@@ -157,6 +157,9 @@ export default function HostView({
           } else if (action === 'PASS_ROUND') {
             if (soundOnRef.current) playPass();
             dispatch({ type: 'JUDGE_ROUND', outcome: 'pass' });
+          } else if (action === 'REVEAL_CLUES') {
+            if (soundOnRef.current) playRevealFlip();
+            dispatch({ type: 'REVEAL_CLUES' });
           } else if (action === 'JUDGE_ROUND') {
             const outcome = payload.outcome;
             if (soundOnRef.current) {
@@ -486,33 +489,42 @@ export default function HostView({
         </main>
       )}
 
-      {/* === PHASE: DUPLICATE CHECK === */}
+      {/* === PHASE: DUPLICATE CHECK (Spoiler-Free Projector — Hint-Givers Review on Phones!) === */}
       {state.phase === 'DUPLICATE_CHECK' && (
         <main className="host-stage">
-          <div className="warning-banner">
-            <EyeOff size={28} />
-            <div>
-              <h2>
-                {t.lookAwayBanner}{' '}
-                <span className="warning-guesser">({guesser?.name})</span>
-              </h2>
-              <p>{t.lookAwaySub}</p>
+          <div className="stage-banner">
+            <div className="guesser-callout" style={{ '--p-color': guesser?.color }}>
+              <span className="callout-label">{t.guesser}</span>
+              <span className="callout-name">
+                <span
+                  className="author-dot"
+                  style={{ background: guesser?.color }}
+                />
+                {guesser?.name}
+              </span>
+            </div>
+            <div className="stage-heading">
+              <h1>{t.duplicateCheckPhoneTitle || 'Checking for Duplicates'}</h1>
+              <p>
+                {lang === 'fr'
+                  ? 'Les donneurs d’indices valident ou annulent les doublons sur leurs téléphones.'
+                  : 'Hint-givers are cancelling or allowing duplicate clues on their phones.'}
+              </p>
+            </div>
+            <div className="progress-badge">
+              {survivingClues.length} / {allClues.length}
             </div>
           </div>
 
           <div className="easel-grid">
-            {allClues.map((clue, idx) => (
+            {allClues.map((clue) => (
               <EaselCard
                 key={clue.playerId}
+                faceDown
                 playerName={clue.playerName}
                 playerColor={clue.playerColor}
-                text={clue.text}
-                cancelled={clue.cancelled}
-                autoCancelled={clue.autoCancelled}
-                interactive
+                submitted={!clue.cancelled}
                 size="md"
-                delayIndex={idx}
-                onClick={() => handleToggleCancel(clue.playerId)}
                 t={t}
               />
             ))}
