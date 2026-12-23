@@ -68,6 +68,8 @@ export default function PlayerView({
 
   const netRef = useRef(null);
   const lastRoundRef = useRef(0);
+  const langRef = useRef(lang);
+  langRef.current = lang;
 
   // Reset local inputs when round changes
   useEffect(() => {
@@ -108,13 +110,17 @@ export default function PlayerView({
         setView(null);
       },
       onReturnLobby: (msg) => {
+        if (window.location.search.includes('embed=1') || window.parent !== window) {
+          window.parent.postMessage({ type: 'HARIZ_RETURN_LOBBY' }, '*');
+          return;
+        }
         const base = msg?.lobbyUrl || 'https://boardroomarcade.com';
         const targetRoom = msg?.roomCode || cleanRoom;
         const url = `${base}/?room=${encodeURIComponent(
           targetRoom
         )}&pid=${encodeURIComponent(playerId)}&name=${encodeURIComponent(
           cleanName
-        )}&color=${encodeURIComponent(color)}&lang=${encodeURIComponent(lang)}`;
+        )}&color=${encodeURIComponent(color)}&lang=${encodeURIComponent(langRef.current)}`;
         window.location.href = url;
       },
     });
@@ -124,7 +130,7 @@ export default function PlayerView({
       net.destroy();
       netRef.current = null;
     };
-  }, [joined, roomCode, playerId, name, color, fromLobby, lang]);
+  }, [joined, roomCode, playerId, name, color, fromLobby]);
 
   const handleJoinSubmit = (e) => {
     e.preventDefault();

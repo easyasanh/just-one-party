@@ -69,6 +69,7 @@ export class ClientNetwork {
     this.destroyed = false;
     this.unsubs = [];
     this.retryTimer = null;
+    this.lastMetaCreatedAt = null;
 
     this._handleVisibility = () => {
       if (document.visibilityState === 'visible' && !this.destroyed) {
@@ -79,26 +80,33 @@ export class ClientNetwork {
     window.addEventListener('visibilitychange', this._handleVisibility);
     window.addEventListener('online', this._handleVisibility);
 
-    this._connect(0);
+    this._connect();
   }
 
-  async _connect(attempt = 0) {
+  async _waitForRoomMeta() {
+    const metaRef = ref(db, `${this.basePath}/meta`);
+    const maxAttempts = this.fromLobby ? 24 : 3;
+    for (let i = 0; i < maxAttempts; i++) {
+      if (this.destroyed) return false;
+      const snap = await get(metaRef);
+      if (snap.exists()) return true;
+      if (i < maxAttempts - 1) {
+        await new Promise((r) => setTimeout(r, 750));
+      }
+    }
+    return false;
+  }
+
+  async _connect() {
     if (this.destroyed) return;
     this._cleanupSubs();
     this.onStatusChange?.('connecting');
 
     try {
-      const metaRef = ref(db, `${this.basePath}/meta`);
-      const snap = await get(metaRef);
+      const exists = await this._waitForRoomMeta();
       if (this.destroyed) return;
 
-      if (!snap.exists()) {
-        // When arriving from the lobby, the host may still be initializing the room.
-        const maxRetries = this.fromLobby ? 12 : 2;
-        if (attempt < maxRetries) {
-          this.retryTimer = setTimeout(() => this._connect(attempt + 1), 800);
-          return;
-        }
+      if (!exists) {
         this.onStatusChange?.('not_found');
         return;
       }
@@ -116,6 +124,18 @@ export class ClientNetwork {
         }
       });
       this.unsubs.push(unsubConn);
+
+      // Watch meta.createdAt so if host resets/initializes right after client, we auto-rejoin
+      const metaRef = ref(db, `${this.basePath}/meta`);
+      const unsubMeta = onValue(metaRef, (mSnap) => {
+        if (this.destroyed) return;
+        const meta = mSnap.val();
+        if (meta?.createdAt && meta.createdAt !== this.lastMetaCreatedAt) {
+          this.lastMetaCreatedAt = meta.createdAt;
+          this._announcePresence();
+        }
+      });
+      this.unsubs.push(unsubMeta);
 
       // Listen to this player's personalized spoiler-free view
       const viewRef = ref(db, `${this.basePath}/views/${this.playerId}`);
@@ -171,7 +191,7 @@ export class ClientNetwork {
 
   reconnect() {
     if (this.destroyed) return;
-    this._connect(0);
+    this._connect();
   }
 
   sendAction(action, payload = {}) {

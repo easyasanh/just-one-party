@@ -1367,7 +1367,7 @@ button:disabled {
 
 /* === PHONE VIEW === */
 .phone-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
   max-width: 480px;
   margin: 0 auto;
   display: flex;
@@ -1887,5 +1887,9 @@ html, body, #root {
 .is-embedded .host-topbar-actions > button:last-child,
 .is-embedded .host-header-right .lang-toggle {
   display: none !important;
+}
+
+.is-embedded .phone-shell {
+  min-height: 100%;
 }
 
