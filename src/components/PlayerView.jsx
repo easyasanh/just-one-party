@@ -221,7 +221,6 @@ export default function PlayerView({
                 onChange={(e) =>
                   setRoomCode(e.target.value.toUpperCase().slice(0, 4))
                 }
-                placeholder="ABCD"
                 maxLength={4}
                 autoCapitalize="characters"
                 autoComplete="off"
@@ -236,7 +235,6 @@ export default function PlayerView({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value.slice(0, 18))}
-                placeholder=""
                 maxLength={18}
                 autoComplete="off"
                 required
@@ -383,7 +381,6 @@ export default function PlayerView({
                     setClueInput(e.target.value);
                     if (clueError) setClueError(null);
                   }}
-                  placeholder={t.cluePlaceholder}
                   maxLength={28}
                   autoComplete="off"
                   autoCorrect="off"
@@ -508,7 +505,6 @@ export default function PlayerView({
                     type="text"
                     value={guessInput}
                     onChange={(e) => setGuessInput(e.target.value)}
-                    placeholder={t.guessPlaceholder}
                     maxLength={50}
                     autoComplete="off"
                   />
