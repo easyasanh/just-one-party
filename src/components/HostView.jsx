@@ -197,9 +197,9 @@ export default function HostView({
       const net = netRef.current;
       const pids = state.players.map((p) => p.id);
       if (net) {
-        await net.sendReturnToLobby(pids, 'https://hariz.co.uk');
+        await net.sendReturnToLobby(pids, 'https://boardroomarcade.com');
       }
-      window.location.href = `https://hariz.co.uk/?host=1&room=${roomCode}&lang=${lang}`;
+      window.location.href = `https://boardroomarcade.com/?host=1&room=${roomCode}&lang=${lang}`;
     } else {
       onBack?.();
     }

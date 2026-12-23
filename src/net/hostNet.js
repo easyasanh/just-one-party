@@ -128,7 +128,7 @@ export class HostNetwork {
     set(viewRef, sanitizeForRtdb(payload)).catch(() => {});
   }
 
-  async sendReturnToLobby(playerIds, lobbyUrl = 'https://hariz.co.uk') {
+  async sendReturnToLobby(playerIds, lobbyUrl = 'https://boardroomarcade.com') {
     const writes = (playerIds || []).map((pid) => {
       const viewRef = ref(db, `${this.basePath}/views/${pid}`);
       return set(

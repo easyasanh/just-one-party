@@ -108,7 +108,7 @@ export default function PlayerView({
         setView(null);
       },
       onReturnLobby: (msg) => {
-        const base = msg?.lobbyUrl || 'https://hariz.co.uk';
+        const base = msg?.lobbyUrl || 'https://boardroomarcade.com';
         const targetRoom = msg?.roomCode || cleanRoom;
         const url = `${base}/?room=${encodeURIComponent(
           targetRoom
