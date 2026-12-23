@@ -20,6 +20,7 @@ import {
   clearSession,
 } from '../net/clientNet';
 import { PLAYER_COLORS, validateClue } from '../game/engine';
+import { validateAndTranslateClue, getClueTextForLang } from '../game/dictionary';
 import { TRANSLATIONS, getTeamRank } from '../i18n/translations';
 import LangToggle from './LangToggle';
 import EaselCard from './EaselCard';
@@ -62,6 +63,7 @@ export default function PlayerView({
   // Local inputs
   const [clueInput, setClueInput] = useState('');
   const [clueError, setClueError] = useState(null);
+  const [checkingDict, setCheckingDict] = useState(false);
   const [guessInput, setGuessInput] = useState('');
 
   const netRef = useRef(null);
@@ -140,15 +142,34 @@ export default function PlayerView({
     onBack?.();
   };
 
-  const handleClueSubmit = (e) => {
+  const handleClueSubmit = async (e) => {
     e.preventDefault();
+    if (checkingDict) return;
     const check = validateClue(clueInput, view?.currentWord);
     if (!check.ok) {
       setClueError(t[check.errorKey] || t.errEmpty);
       return;
     }
+    setCheckingDict(true);
     setClueError(null);
-    netRef.current?.sendAction('SUBMIT_CLUE', { text: check.value });
+    const dictRes = await validateAndTranslateClue(check.value, lang);
+    setCheckingDict(false);
+
+    if (!dictRes.ok) {
+      setClueError(
+        lang === 'fr'
+          ? 'Mot introuvable dans le dictionnaire (FR/EN) !'
+          : 'Word not found in a real English or French dictionary!'
+      );
+      return;
+    }
+
+    netRef.current?.sendAction('SUBMIT_CLUE', {
+      text: dictRes.text,
+      textEn: dictRes.textEn,
+      textFr: dictRes.textFr,
+      sourceLang: dictRes.sourceLang,
+    });
   };
 
   const handleGuessSubmit = (e) => {
@@ -209,7 +230,7 @@ export default function PlayerView({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value.slice(0, 18))}
-                placeholder="Alex"
+                placeholder="Sachimi"
                 maxLength={18}
                 autoComplete="off"
                 required
@@ -364,9 +385,17 @@ export default function PlayerView({
                 />
                 {clueError && <div className="field-error">{clueError}</div>}
 
-                <button type="submit" className="btn-primary btn-full">
+                <button type="submit" className="btn-primary btn-full" disabled={checkingDict}>
                   <Send size={18} />
-                  <span>{view.myClue ? t.updateClue : t.submitClue}</span>
+                  <span>
+                    {checkingDict
+                      ? lang === 'fr'
+                        ? 'Vérification...'
+                        : 'Checking dictionary...'
+                      : view.myClue
+                      ? t.updateClue
+                      : t.submitClue}
+                  </span>
                 </button>
               </form>
 
@@ -413,7 +442,7 @@ export default function PlayerView({
                     key={clue.playerId}
                     playerName={clue.playerName}
                     playerColor={clue.playerColor}
-                    text={clue.text}
+                    text={getClueTextForLang(clue, lang)}
                     cancelled={clue.cancelled}
                     autoCancelled={clue.autoCancelled}
                     interactive
@@ -457,7 +486,7 @@ export default function PlayerView({
                       key={clue.playerId}
                       playerName={clue.playerName}
                       playerColor={clue.playerColor}
-                      text={clue.text}
+                      text={getClueTextForLang(clue, lang)}
                       size="sm"
                       delayIndex={idx}
                       t={t}

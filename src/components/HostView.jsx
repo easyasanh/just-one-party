@@ -30,6 +30,7 @@ import {
   getActiveGuesser,
   getClueGivers,
 } from '../game/engine';
+import { getClueTextForLang } from '../game/dictionary';
 import { TRANSLATIONS, getTeamRank } from '../i18n/translations';
 import {
   playCluePop,
@@ -145,7 +146,14 @@ export default function HostView({
           const { action, payload = {} } = msg;
           if (action === 'SUBMIT_CLUE') {
             if (soundOnRef.current) playCluePop();
-            dispatch({ type: 'SUBMIT_CLUE', playerId, text: payload.text });
+            dispatch({
+              type: 'SUBMIT_CLUE',
+              playerId,
+              text: payload.text,
+              textEn: payload.textEn,
+              textFr: payload.textFr,
+              sourceLang: payload.sourceLang,
+            });
           } else if (action === 'TOGGLE_CANCEL_CLUE') {
             if (soundOnRef.current) playCancelStamp();
             dispatch({
@@ -587,7 +595,7 @@ export default function HostView({
                   key={clue.playerId}
                   playerName={clue.playerName}
                   playerColor={clue.playerColor}
-                  text={clue.text}
+                  text={getClueTextForLang(clue, lang)}
                   size="lg"
                   delayIndex={idx}
                   t={t}

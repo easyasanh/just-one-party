@@ -50,16 +50,23 @@ export function validateClue(rawText, mysteryWord) {
 export function autoDetectDuplicates(cluesMap) {
   const entries = Object.entries(cluesMap || {});
   const counts = {};
+  const addKey = (k) => {
+    if (!k) return;
+    counts[k] = (counts[k] || 0) + 1;
+  };
   for (const [, clue] of entries) {
-    const norm = normalizeWord(clue.text);
-    if (!norm) continue;
-    counts[norm] = (counts[norm] || 0) + 1;
+    // Count unique normalized keys per clue (handles cross-language duplicates like dog/chien!)
+    const keys = new Set(
+      [clue.text, clue.textEn, clue.textFr].map(normalizeWord).filter(Boolean)
+    );
+    keys.forEach(addKey);
   }
 
   const next = {};
   for (const [pid, clue] of entries) {
+    const keys = [clue.text, clue.textEn, clue.textFr].map(normalizeWord).filter(Boolean);
     const norm = normalizeWord(clue.text);
-    const isDup = Boolean(norm && counts[norm] > 1);
+    const isDup = keys.some((k) => counts[k] > 1);
     next[pid] = {
       ...clue,
       normalized: norm,
@@ -232,7 +239,7 @@ export function applyAction(state, action) {
 
     case 'SUBMIT_CLUE': {
       if (state.phase !== 'CLUE') return state;
-      const { playerId, text } = action;
+      const { playerId, text, textEn, textFr, sourceLang } = action;
       const guesser = getActiveGuesser(state);
       if (guesser && guesser.id === playerId) return state;
       const player = state.players.find((p) => p.id === playerId);
@@ -250,6 +257,9 @@ export function applyAction(state, action) {
             playerName: player.name,
             playerColor: player.color,
             text: check.value,
+            textEn: textEn || check.value,
+            textFr: textFr || check.value,
+            sourceLang: sourceLang || 'en',
             normalized: normalizeWord(check.value),
             autoCancelled: false,
             cancelled: false,
