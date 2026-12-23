@@ -1879,3 +1879,13 @@ html, body, #root {
   display: none !important;
 }
 
+
+.is-embedded .lang-switch,
+.is-embedded .host-header-left > button,
+.is-embedded .host-topbar-left > button,
+.is-embedded .host-topbar-actions > button[title*="Lobby"],
+.is-embedded .host-topbar-actions > button:last-child,
+.is-embedded .host-header-right .lang-toggle {
+  display: none !important;
+}
+
