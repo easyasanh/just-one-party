@@ -230,7 +230,7 @@ export default function PlayerView({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value.slice(0, 18))}
-                placeholder="Sachimi"
+                placeholder=""
                 maxLength={18}
                 autoComplete="off"
                 required
