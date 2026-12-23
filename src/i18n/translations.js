@@ -104,7 +104,7 @@ export const TRANSLATIONS = {
     joinRoom: 'Join Room',
     connecting: 'Connecting to room...',
     reconnecting: 'Reconnecting...',
-    roomNotFound: 'Room not found. Check the 4-letter code on the TV!',
+    roomNotFound: 'Room not found. Check the 4-letter code on the big screen.',
     tryAgain: 'Try Again',
     kickedMsg: 'You were removed from the room by the host.',
     inLobbyTitle: "You're In!",
