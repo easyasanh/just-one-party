@@ -409,7 +409,7 @@ export default function PlayerView({
                 <div className="locked-pill">
                   <Lock size={15} />
                   <span>
-                    <strong>{view.myClue.text}</strong> — {t.clueLocked}
+                    <strong>{view.myClue.text}</strong>: {t.clueLocked}
                   </span>
                 </div>
               )}
