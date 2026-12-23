@@ -1843,3 +1843,19 @@ input[type='text']:focus {
     max-width: 320px;
   }
 }
+
+/* === PINE & OCHRE — SAUL BASS CUT-PAPER (STAGE 1: WHISPER ACCENT ±0.7°) === */
+html, body, #root {
+  background-color: #14453a !important;
+  background-image: radial-gradient(rgba(0,0,0,0.085) 1px, transparent 0) !important;
+  background-size: 7px 7px !important;
+  color: #f4ebd9 !important;
+}
+.easel-card:nth-child(odd) { transform: rotate(-0.7deg); }
+.easel-card:nth-child(even) { transform: rotate(0.7deg); }
+.btn-primary {
+  background: #e59f3c !important;
+  color: #111312 !important;
+  border-radius: 4px !important;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.3) !important;
+}
