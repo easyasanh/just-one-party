@@ -100,7 +100,7 @@ export const TRANSLATIONS = {
     // Player phone strings
     enterRoomCode: 'Room Code',
     yourName: 'Your Name',
-    pickColor: 'Pick Your Color',
+    pickColor: 'Pick Your Colour',
     joinRoom: 'Join Room',
     connecting: 'Connecting to room...',
     reconnecting: 'Reconnecting...',

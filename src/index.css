@@ -1881,12 +1881,21 @@ html, body, #root {
 
 
 .is-embedded .lang-switch,
+.is-embedded .host-header-left,
 .is-embedded .host-header-left > button,
 .is-embedded .host-topbar-left > button,
 .is-embedded .host-topbar-actions > button[title*="Lobby"],
 .is-embedded .host-topbar-actions > button:last-child,
 .is-embedded .host-header-right .lang-toggle {
   display: none !important;
+}
+
+.is-embedded .host-header {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 0.65rem !important;
+  min-height: 0 !important;
 }
 
 .is-embedded .phone-shell {
