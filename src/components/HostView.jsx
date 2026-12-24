@@ -199,6 +199,10 @@ export default function HostView({
       if (net) {
         await net.sendReturnToLobby(pids, 'https://boardroomarcade.com');
       }
+      if (window.self !== window.top) {
+        window.parent.postMessage({ type: 'HARIZ_RETURN_LOBBY' }, '*');
+        return;
+      }
       window.location.href = `https://boardroomarcade.com/?host=1&room=${roomCode}&lang=${lang}`;
     } else {
       onBack?.();
