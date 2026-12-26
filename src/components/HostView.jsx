@@ -682,7 +682,7 @@ export default function HostView({
                 key={clue.playerId}
                 playerName={clue.playerName}
                 playerColor={clue.playerColor}
-                text={clue.text}
+                text={getClueTextForLang(clue, lang)}
                 cancelled={clue.cancelled}
                 autoCancelled={clue.autoCancelled}
                 size="sm"
@@ -777,7 +777,7 @@ export default function HostView({
                               c.cancelled ? 'cancelled' : ''
                             }`}
                           >
-                            {c.text}
+                            {getClueTextForLang(c, lang)}
                           </span>
                         ))
                       )}
